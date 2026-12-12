@@ -1,0 +1,476 @@
+
+/* =========================================
+   WISEHOSTING — MINECRAFT SERVER CALCULATOR
+   Responsive stylesheet
+========================================= */
+
+/* Base */
+* {
+    box-sizing: border-box;
+}
+
+html {
+    width: 100%;
+    min-width: 320px;
+    scroll-behavior: smooth;
+    -webkit-text-size-adjust: 100%;
+}
+
+body {
+    width: 100%;
+    min-width: 320px;
+    min-height: 100vh;
+    margin: 0;
+    overflow-x: hidden;
+
+    font-family: 'Space Grotesk', sans-serif;
+    background-color: #0B0F17;
+
+    background-image:
+        radial-gradient(
+            circle at 20% 20%,
+            rgba(0, 184, 255, 0.12) 0%,
+            transparent 40%
+        ),
+        radial-gradient(
+            circle at 80% 80%,
+            rgba(16, 185, 129, 0.08) 0%,
+            transparent 40%
+        ),
+        linear-gradient(
+            to right,
+            rgba(255,255,255,0.03) 1px,
+            transparent 1px
+        ),
+        linear-gradient(
+            to bottom,
+            rgba(255,255,255,0.03) 1px,
+            transparent 1px
+        );
+
+    background-size:
+        100% 100%,
+        100% 100%,
+        32px 32px,
+        32px 32px;
+}
+
+img,
+svg,
+video,
+canvas {
+    max-width: 100%;
+}
+
+button,
+input,
+select,
+textarea {
+    font: inherit;
+}
+
+button,
+a,
+input[type="range"] {
+    -webkit-tap-highlight-color: transparent;
+}
+
+.pixel-font {
+    font-family: 'Press Start 2P', cursive;
+}
+
+/* Cards */
+.mc-card {
+    min-width: 0;
+    background: rgba(17, 24, 39, 0.85);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+
+    border: 2px solid #1E293B;
+
+    box-shadow:
+        0 10px 30px -10px rgba(0, 0, 0, 0.7);
+}
+
+/* Buttons */
+.mc-btn {
+    min-height: 44px;
+
+    box-shadow:
+        inset 0 -4px 0 rgba(0,0,0,0.3),
+        inset 0 2px 0 rgba(255,255,255,0.3);
+
+    transition:
+        transform 0.15s ease,
+        filter 0.15s ease;
+}
+
+.mc-btn:hover {
+    filter: brightness(1.1);
+}
+
+.mc-btn:active {
+    transform: translateY(2px);
+    box-shadow:
+        inset 0 -1px 0 rgba(0,0,0,0.3);
+}
+
+/* Range sliders */
+input[type="range"] {
+    -webkit-appearance: none;
+    appearance: none;
+
+    display: block;
+    width: 100%;
+    min-width: 0;
+    height: 12px;
+
+    background: #1E293B;
+
+    border: 2px solid #334155;
+    border-radius: 2px;
+
+    cursor: pointer;
+    touch-action: pan-y;
+}
+
+input[type="range"]::-webkit-slider-thumb {
+    -webkit-appearance: none;
+    appearance: none;
+
+    width: 24px;
+    height: 24px;
+
+    background: #00B8FF;
+    border: 3px solid #FFFFFF;
+    border-radius: 50%;
+
+    cursor: pointer;
+
+    box-shadow:
+        0 0 10px rgba(0, 184, 255, 0.8);
+}
+
+input[type="range"]::-moz-range-thumb {
+    width: 20px;
+    height: 20px;
+
+    background: #00B8FF;
+
+    border: 3px solid #FFFFFF;
+    border-radius: 50%;
+
+    cursor: pointer;
+
+    box-shadow:
+        0 0 10px rgba(0, 184, 255, 0.8);
+}
+
+input[type="range"].tnt-slider::-webkit-slider-thumb {
+    background: #EF4444;
+
+    box-shadow:
+        0 0 12px rgba(239, 68, 68, 0.9);
+}
+
+input[type="range"].tnt-slider::-moz-range-thumb {
+    background: #EF4444;
+
+    box-shadow:
+        0 0 12px rgba(239, 68, 68, 0.9);
+}
+
+/* Modpack buttons */
+.mod-btn {
+    min-width: 0;
+    min-height: 80px;
+
+    overflow-wrap: anywhere;
+
+    transition:
+        border-color 0.2s ease,
+        background 0.2s ease,
+        transform 0.2s ease;
+}
+
+.mod-btn:hover {
+    transform: translateY(-2px);
+}
+
+.mod-btn.active {
+    border-color: #00B8FF;
+    background: rgba(0, 184, 255, 0.1);
+}
+
+/* Result animation */
+@keyframes shake {
+    0%, 100% {
+        transform: translate(0, 0) rotate(0deg);
+    }
+
+    25% {
+        transform: translate(-4px, 2px) rotate(-1deg);
+    }
+
+    50% {
+        transform: translate(4px, -2px) rotate(1deg);
+    }
+
+    75% {
+        transform: translate(-2px, -2px) rotate(0deg);
+    }
+}
+
+.shake-hard {
+    animation: shake 0.25s ease-in-out 2;
+}
+
+@keyframes glow {
+    0%, 100% {
+        box-shadow: 0 0 10px rgba(0,184,255,0.15);
+    }
+
+    50% {
+        box-shadow: 0 0 25px rgba(0,184,255,0.35);
+    }
+}
+
+.result-glow {
+    animation: glow 3s ease-in-out infinite;
+}
+
+/* Accessibility */
+button:focus-visible,
+a:focus-visible,
+input:focus-visible {
+    outline: 2px solid #00B8FF;
+    outline-offset: 4px;
+}
+
+/* Prevent long text from breaking layouts */
+h1,
+h2,
+h3,
+p,
+span,
+a,
+button {
+    overflow-wrap: break-word;
+}
+
+.mc-card,
+.grid > *,
+.flex > * {
+    min-width: 0;
+}
+
+/* =========================================
+   TABLET — up to 768px
+========================================= */
+
+@media (max-width: 768px) {
+
+    body {
+        background-size:
+            100% 100%,
+            100% 100%,
+            26px 26px,
+            26px 26px;
+    }
+
+    .mc-card {
+        border-width: 1px;
+    }
+
+    .pixel-font {
+        line-height: 1.7;
+    }
+
+    .mod-btn {
+        min-height: 76px;
+    }
+}
+
+/* =========================================
+   MOBILE — up to 640px
+========================================= */
+
+@media (max-width: 640px) {
+
+    body {
+        background-size:
+            100% 100%,
+            100% 100%,
+            22px 22px,
+            22px 22px;
+    }
+
+    /* Main layout */
+    main {
+        width: 100%;
+        max-width: 100%;
+        padding-left: 14px !important;
+        padding-right: 14px !important;
+    }
+
+    /* Cards */
+    .mc-card {
+        width: 100%;
+        padding: 16px;
+        border-radius: 12px;
+    }
+
+    /* Headings */
+    h1 {
+        font-size: clamp(1.5rem, 7vw, 2.2rem);
+        line-height: 1.25;
+    }
+
+    h2 {
+        font-size: clamp(1.15rem, 5vw, 1.5rem);
+        line-height: 1.35;
+    }
+
+    h3 {
+        line-height: 1.4;
+    }
+
+    .pixel-font {
+        font-size: clamp(8px, 2.5vw, 11px);
+        line-height: 1.8;
+        letter-spacing: -0.3px;
+    }
+
+    /* Grid layouts */
+    .grid {
+        min-width: 0;
+        gap: 12px;
+    }
+
+    /* Modpack choices: two columns */
+    .grid:has(.mod-btn) {
+        grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+    }
+
+    .mod-btn {
+        width: 100%;
+        min-width: 0;
+        min-height: 88px;
+        padding: 12px 8px;
+        font-size: 13px;
+        line-height: 1.4;
+    }
+
+    /* Buttons */
+    .mc-btn {
+        min-height: 48px;
+        padding: 12px 16px;
+        font-size: 14px;
+    }
+
+    /* Sliders */
+    input[type="range"] {
+        height: 14px;
+        margin: 12px 0;
+    }
+
+    input[type="range"]::-webkit-slider-thumb {
+        width: 28px;
+        height: 28px;
+    }
+
+    input[type="range"]::-moz-range-thumb {
+        width: 24px;
+        height: 24px;
+    }
+
+    /* Result section */
+    .result-glow {
+        animation-duration: 4s;
+    }
+
+    /* Text and labels */
+    p {
+        line-height: 1.6;
+    }
+
+    /* Prevent horizontal overflow */
+    .flex {
+        min-width: 0;
+        flex-wrap: wrap;
+    }
+
+    pre,
+    code {
+        max-width: 100%;
+        overflow-x: auto;
+    }
+}
+
+/* =========================================
+   SMALL MOBILE — up to 380px
+========================================= */
+
+@media (max-width: 380px) {
+
+    main {
+        padding-left: 10px !important;
+        padding-right: 10px !important;
+    }
+
+    .mc-card {
+        padding: 12px;
+    }
+
+    .pixel-font {
+        font-size: 8px;
+        line-height: 1.7;
+    }
+
+    .mod-btn {
+        min-height: 82px;
+        padding: 10px 6px;
+        font-size: 12px;
+    }
+
+    .mc-btn {
+        padding: 11px 12px;
+        font-size: 13px;
+    }
+
+    .grid {
+        gap: 8px;
+    }
+}
+
+/* =========================================
+   LANDSCAPE MOBILE
+========================================= */
+
+@media (max-width: 900px) and (orientation: landscape) {
+
+    body {
+        min-height: 100vh;
+    }
+
+    .mc-card {
+        backdrop-filter: blur(8px);
+        -webkit-backdrop-filter: blur(8px);
+    }
+}
+
+/* =========================================
+   ACCESSIBILITY — reduced motion
+========================================= */
+
+@media (prefers-reduced-motion: reduce) {
+
+    *,
+    *::before,
+    *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+    }
+}
